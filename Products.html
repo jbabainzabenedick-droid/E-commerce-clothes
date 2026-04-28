@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easy Shop Products</title>
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="Products.css" />
+</head>
+<body>
+
+<header>
+  <h1> Easy Shop</h1>
+  <nav>
+    <a href="dashboard page.html">Home</a>
+    <a href="Products.html">Products & Orders</a>
+    <a href="Setting.html">Settings</a>
+     <a href="index.html ">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Easy Shop Products</h2>
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="white.jpeg" alt="Product 1" />
+      <h3>White T-shirt</h3>
+      <div class="price">₱100</div>
+      <button class="buy-btn" onclick="addToCart('White T-shirt', 100, 'white.jpeg')">Add to Cart</button>
+
+    </div>
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="black.jpeg" alt="Product 2" />
+      <h3>Black T-shirt</h3>
+      <div class="price">₱120</div>
+      <button class="buy-btn" onclick="addToCart('Black T-shirt', 120, 'black.jpeg')">Add to Cart</button>
+    </div>
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="gray.jpeg" alt="Product 3" />
+      <h3>Grey T-shirt</h3>
+      <div class="price">₱150</div>
+      <button class="buy-btn" onclick="addToCart('Grey T-shirt', 150, 'gray.jpeg')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Section -->
+<div class="cart-section" style="margin: 60px;">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+</div>
+
+<footer>
+  <p>Easy Shop.com</p>
+</footer>
+
+<script>
+  // Array to hold cart items
+  const cart = [];
+
+  // Function to add items to cart
+  function addToCart(name, price, imgSrc) {
+    cart.push({ name: name, price: price, img: imgSrc });
+    displayCart();
+  }
+
+  // Function to display cart items
+  function displayCart() {
+    const cartDiv = document.getElementById('cartItems');
+    cartDiv.innerHTML = '';
+
+    if (cart.length === 0) {
+      cartDiv.innerHTML = '<p>Your cart is empty.</p>';
+      return;
+    }
+
+    let total = 0;
+    const ul = document.createElement('ul');
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      const li = document.createElement('li');
+      
+      // Create an image element for each item
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = item.name;
+      img.style.width = '100px'; // size of the image
+      img.style.marginRight = '20px';
+
+      // Append image and text to list item
+      li.appendChild(img);
+      li.appendChild(document.createTextNode(`${item.name} - ₱${item.price}`));
+      ul.appendChild(li);
+    });
+
+    // Append list of items
+    cartDiv.appendChild(ul);
+
+    // Show total
+    const totalDiv = document.createElement('p');
+    totalDiv.innerHTML = `<strong>Total: ₱${total}</strong>`;
+    cartDiv.appendChild(totalDiv);
+  }
+</script>
+
+</body>
+</html>

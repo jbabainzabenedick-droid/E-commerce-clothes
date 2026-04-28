@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Shop Dashboard</title>
+  <link rel="stylesheet" href="dashboard page.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <div class="nav">
+      <a href="Products.html">Products & Orders</a>
+      <a href="Customers.html">Customers</a>
+      <a href="Setting.html">Settings</a>
+      <a href="index.html ">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Header -->
+    <div class="header">
+      <h1>Easy Shop</h1>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Sales</h3>
+        <div class="stats">₱78,000</div>
+      </div>
+      <div class="card">
+        <h3>Orders Today</h3>
+        <div class="stats">326</div>
+      </div>
+      <div class="card">
+        <h3>Products</h3>
+        <div class="stats">1,200</div>
+      </div>
+      <div class="card">
+        <h3>Customers</h3>
+        <div class="stats">547</div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <h2 class="section-title">Recent Orders</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#1001</td>
+          <td>Albert</td>
+          <td>2026-04-20</td>
+          <td>₱250</td>
+          <td>Shipped</td>
+        </tr>
+        <tr>
+          <td>#1002</td>
+          <td>Josh</td>
+          <td>2026-04-19</td>
+          <td>₱150</td>
+          <td>Pending</td>
+        </tr>
+        <tr>
+          <td>#1003</td>
+          <td>Kirby</td>
+          <td>2026-04-18</td>
+          <td>₱300</td>
+          <td>Delivered</td>
+        </tr>
+        <tr>
+          <td>#1004</td>
+          <td>Kenneth</td>
+          <td>2026-04-17</td>
+          <td>₱120</td>
+          <td>Cancelled</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Sample JavaScript function -->
+  <script>
+    document.querySelector('.add-product-btn').addEventListener('click', function() {
+      alert('Add New Product button clicked!');
+    });
+  </script>
+</body>
+</html>
